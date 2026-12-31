@@ -28,3 +28,9 @@ export {
   toggleFavorite,
   type FavoriteSentence,
 } from './favoritesService'
+export {
+  loadSettings,
+  saveSettings,
+  applyTheme,
+  type KindoraSettings,
+} from './settingsService'

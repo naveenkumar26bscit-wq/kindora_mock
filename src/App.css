@@ -5,7 +5,7 @@
   width: 100%;
   max-width: 540px;
   margin: 0 auto;
-  background: linear-gradient(180deg, #f5f3ff 0%, var(--kd-surface) 42%, #f0f9ff 100%);
+  background-color: var(--kd-surface);
   position: relative;
 }
 
@@ -19,7 +19,7 @@
   justify-content: space-between;
   height: calc(var(--kd-top-bar-height) + var(--kd-safe-top));
   padding: var(--kd-safe-top) 16px 0;
-  background-color: rgba(255, 255, 255, 0.88);
+  background-color: var(--kd-surface-container);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--kd-outline);
   user-select: none;
@@ -391,7 +391,7 @@
   max-width: 540px;
   height: calc(var(--kd-bottom-nav-height) + var(--kd-safe-bottom));
   padding: 6px 8px var(--kd-safe-bottom);
-  background-color: rgba(255, 255, 255, 0.96);
+  background-color: var(--kd-surface-container);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--kd-outline);
   display: grid;
@@ -2038,4 +2038,61 @@
   font-size: 1rem;
   font-weight: 700;
   color: var(--kd-on-surface);
+}
+
+/* Settings Section */
+.kd-settings-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kd-inline-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.kd-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border-radius: var(--kd-radius-sm);
+  background-color: var(--kd-surface-variant);
+  font-size: var(--kd-text-sm);
+  color: var(--kd-on-surface-muted);
+}
+
+.kd-info-row strong {
+  color: var(--kd-on-surface);
+}
+
+.kd-btn-danger {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+
+:root[data-theme='dark'] .kd-btn-danger {
+  background-color: #3b141a;
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.35);
+}
+
+:root[data-theme='dark'] .kd-modal-example,
+:root[data-theme='dark'] .kd-compare-block.is-formal,
+:root[data-theme='dark'] .kd-compare-block.is-informal,
+:root[data-theme='dark'] .kd-vocab-example,
+:root[data-theme='dark'] .kd-polite-phrase,
+:root[data-theme='dark'] .kd-gen-output,
+:root[data-theme='dark'] .kd-ex-sentence,
+:root[data-theme='dark'] .kd-fav-item,
+:root[data-theme='dark'] .kd-lesson-card.is-done {
+  background: var(--kd-surface-variant);
+}
+
+:root[data-theme='dark'] .kd-welcome,
+:root[data-theme='dark'] .kd-auth {
+  background: linear-gradient(175deg, #0f1021 0%, #151733 55%, #0f1e36 100%);
 }

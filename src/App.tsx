@@ -12,7 +12,10 @@ import {
 } from './pages'
 import {
   DEFAULT_QUICK_ACTIONS,
+  applyTheme,
+  clearUserProfile,
   loadKindoraState,
+  loadSettings,
   loadUserProfile,
   logKindnessAct,
   type UserProfile,
@@ -31,6 +34,7 @@ export function App() {
   const [splashExiting, setSplashExiting] = useState(false)
 
   useEffect(() => {
+    applyTheme(loadSettings().darkMode)
     const exitTimer = window.setTimeout(() => setSplashExiting(true), 1600)
     const hideTimer = window.setTimeout(() => setShowSplash(false), 2050)
 
@@ -52,6 +56,13 @@ export function App() {
     if (profile) setUserProfile(profile)
     setActiveTab('home')
     setScreen('app')
+  }
+
+  const handleLogout = () => {
+    clearUserProfile()
+    setUserProfile(null)
+    setActiveTab('home')
+    setScreen('welcome')
   }
 
   return (
@@ -107,7 +118,7 @@ export function App() {
               <ProgressPage streakCount={appState.streakCount} entries={appState.entries} />
             )}
 
-            {activeTab === 'profile' && <ProfilePage />}
+            {activeTab === 'profile' && <ProfilePage onLogout={handleLogout} />}
           </main>
 
           <BottomNavBar activeTab={activeTab} onSelectTab={setActiveTab} />
