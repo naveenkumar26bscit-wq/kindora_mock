@@ -1,35 +1,53 @@
 :root {
-  /* Android Material 3 inspired palette for Kindora */
-  --kd-primary: #0f766e;
+  /* Modern Purple, White & Light-Blue Theme for Kindora */
+  --kd-primary: #6d28d9;
+  --kd-primary-light: #7c3aed;
   --kd-on-primary: #ffffff;
-  --kd-primary-container: #ccfbf1;
-  --kd-on-primary-container: #042f2e;
+  --kd-primary-container: #ede9fe;
+  --kd-on-primary-container: #3b0764;
 
-  --kd-secondary: #d97706;
-  --kd-secondary-container: #fef3c7;
-  --kd-on-secondary-container: #451a03;
+  --kd-accent: #38bdf8;
+  --kd-accent-strong: #0284c7;
+  --kd-accent-container: #e0f2fe;
+  --kd-on-accent-container: #0c4a6e;
 
-  --kd-surface: #f8fafc;
+  --kd-surface: #f4f7fc;
   --kd-surface-container: #ffffff;
-  --kd-surface-variant: #eef2f6;
-  --kd-on-surface: #0f172a;
-  --kd-on-surface-muted: #475569;
-  --kd-outline: #cbd5e1;
+  --kd-surface-variant: #eef4ff;
+  --kd-on-surface: #1e1b4b;
+  --kd-on-surface-muted: #52607a;
+  --kd-outline: #d8e2f0;
+  --kd-outline-strong: #c4b5fd;
 
+  /* Consistent Typography */
+  --kd-font-sans: 'Inter', 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  --kd-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+
+  --kd-text-xs: 0.75rem;
+  --kd-text-sm: 0.875rem;
+  --kd-text-base: 0.95rem;
+  --kd-text-lg: 1.15rem;
+  --kd-text-xl: 1.5rem;
+
+  /* Consistent Radii & Elevation */
   --kd-radius-sm: 12px;
-  --kd-radius-md: 16px;
+  --kd-radius-md: 18px;
   --kd-radius-lg: 24px;
   --kd-radius-pill: 9999px;
 
-  --kd-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-  --kd-shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --kd-shadow-sm: 0 2px 8px rgba(76, 29, 149, 0.06);
+  --kd-shadow-md: 0 10px 28px rgba(76, 29, 149, 0.12);
+  --kd-shadow-btn: 0 4px 14px rgba(109, 40, 217, 0.24);
 
-  --kd-top-bar-height: 60px;
-  --kd-bottom-nav-height: 72px;
+  /* Layout Metrics */
+  --kd-top-bar-height: 62px;
+  --kd-bottom-nav-height: 74px;
   --kd-safe-top: env(safe-area-inset-top, 0px);
   --kd-safe-bottom: env(safe-area-inset-bottom, 0px);
 
-  font-family: 'Roboto', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--kd-font-sans);
+  font-size: 16px;
   line-height: 1.5;
   font-weight: 400;
   color: var(--kd-on-surface);
@@ -52,7 +70,16 @@ body,
   padding: 0;
   min-height: 100dvh;
   width: 100%;
-  background-color: var(--kd-surface);
+  background: linear-gradient(180deg, #f5f3ff 0%, #f0f9ff 100%);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--kd-font-display);
+  letter-spacing: -0.02em;
+  color: var(--kd-on-surface);
 }
 
 button {
@@ -67,6 +94,42 @@ button {
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid var(--kd-primary);
+  outline: 2px solid var(--kd-accent-strong);
   outline-offset: 2px;
+}
+
+/* Consistent Reusable Buttons */
+.kd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 20px;
+  border-radius: var(--kd-radius-pill);
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-sm);
+  font-weight: 700;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.kd-btn:active {
+  transform: scale(0.97);
+}
+
+.kd-btn-primary {
+  background: linear-gradient(135deg, var(--kd-primary), var(--kd-primary-light));
+  color: var(--kd-on-primary);
+  box-shadow: var(--kd-shadow-btn);
+}
+
+.kd-btn-surface {
+  background-color: var(--kd-surface-container);
+  color: var(--kd-primary);
+  box-shadow: var(--kd-shadow-sm);
+}
+
+.kd-btn-secondary {
+  background-color: var(--kd-accent-container);
+  color: var(--kd-on-accent-container);
 }

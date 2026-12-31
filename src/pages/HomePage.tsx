@@ -19,7 +19,7 @@ export function HomePage({ quickActions, onLogAct, onSelectAction }: HomePagePro
           Welcome to Kindora — built for thumb-friendly mobile flow, calm focus, and community
           connection.
         </p>
-        <button type="button" className="kd-hero-cta" onClick={onLogAct}>
+        <button type="button" className="kd-btn kd-btn-surface kd-hero-cta" onClick={onLogAct}>
           Log Today&apos;s Act
         </button>
       </section>
