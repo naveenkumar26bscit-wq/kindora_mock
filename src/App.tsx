@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
-import { BottomNavBar, SplashScreen, TopAppBar } from './components'
-import { ActivityPage, ExplorePage, HomePage, ProfilePage } from './pages'
+import { BottomNavBar, InfoPanel, SplashScreen, TopAppBar } from './components'
+import { ActivityPage, ExplorePage, HomePage, ProfilePage, WelcomePage } from './pages'
 import { DEFAULT_QUICK_ACTIONS, loadKindoraState, logKindnessAct } from './services'
 import type { KindoraAppState, QuickActionItem, TabId } from './types'
 import './App.css'
 
+type ScreenMode = 'welcome' | 'login' | 'app'
+
 export function App() {
+  const [screen, setScreen] = useState<ScreenMode>('welcome')
   const [activeTab, setActiveTab] = useState<TabId>('home')
   const [appState, setAppState] = useState<KindoraAppState>(() => loadKindoraState())
   const [showSplash, setShowSplash] = useState(true)
@@ -33,29 +36,69 @@ export function App() {
     <>
       {showSplash && <SplashScreen isExiting={splashExiting} />}
 
-      <div className="kd-shell">
-        <TopAppBar streakCount={appState.streakCount} />
+      {screen === 'welcome' && (
+        <WelcomePage
+          onGetStarted={() => {
+            setActiveTab('home')
+            setScreen('app')
+          }}
+          onLogin={() => setScreen('login')}
+        />
+      )}
 
-        <main className="kd-main">
-          {activeTab === 'home' && (
-            <HomePage
-              quickActions={DEFAULT_QUICK_ACTIONS}
-              onLogAct={handleLogAct}
-              onSelectAction={handleSelectAction}
+      {screen === 'login' && (
+        <div className="kd-welcome">
+          <div className="kd-stack">
+            <InfoPanel
+              title="Log In to Kindora"
+              description="Authentication screen is ready for the next step. Continue to explore the app or return to welcome."
             />
-          )}
+            <button
+              type="button"
+              className="kd-btn kd-btn-primary kd-btn-block"
+              onClick={() => {
+                setActiveTab('home')
+                setScreen('app')
+              }}
+            >
+              Continue to Home
+            </button>
+            <button
+              type="button"
+              className="kd-btn kd-btn-secondary kd-btn-block"
+              onClick={() => setScreen('welcome')}
+            >
+              Back to Welcome
+            </button>
+          </div>
+        </div>
+      )}
 
-          {activeTab === 'explore' && <ExplorePage />}
+      {screen === 'app' && (
+        <div className="kd-shell">
+          <TopAppBar streakCount={appState.streakCount} />
 
-          {activeTab === 'activity' && (
-            <ActivityPage streakCount={appState.streakCount} entries={appState.entries} />
-          )}
+          <main className="kd-main">
+            {activeTab === 'home' && (
+              <HomePage
+                quickActions={DEFAULT_QUICK_ACTIONS}
+                onLogAct={handleLogAct}
+                onSelectAction={handleSelectAction}
+              />
+            )}
 
-          {activeTab === 'profile' && <ProfilePage />}
-        </main>
+            {activeTab === 'explore' && <ExplorePage />}
 
-        <BottomNavBar activeTab={activeTab} onSelectTab={setActiveTab} />
-      </div>
+            {activeTab === 'activity' && (
+              <ActivityPage streakCount={appState.streakCount} entries={appState.entries} />
+            )}
+
+            {activeTab === 'profile' && <ProfilePage />}
+          </main>
+
+          <BottomNavBar activeTab={activeTab} onSelectTab={setActiveTab} />
+        </div>
+      )}
     </>
   )
 }
