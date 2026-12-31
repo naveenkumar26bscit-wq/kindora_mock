@@ -1,0 +1,246 @@
+.kd-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  background-color: var(--kd-surface);
+  position: relative;
+}
+
+/* Android Top App Bar */
+.kd-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(var(--kd-top-bar-height) + var(--kd-safe-top));
+  padding: var(--kd-safe-top) 16px 0;
+  background-color: rgba(248, 250, 252, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.55);
+}
+
+.kd-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kd-brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--kd-radius-sm);
+  background: linear-gradient(135deg, var(--kd-primary), #14b8a6);
+  color: var(--kd-on-primary);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  box-shadow: var(--kd-shadow-sm);
+}
+
+.kd-brand-title {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.kd-status-chip {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--kd-radius-pill);
+  background-color: var(--kd-primary-container);
+  color: var(--kd-on-primary-container);
+}
+
+/* Main scrollable content */
+.kd-main {
+  flex: 1;
+  padding: 16px 16px calc(var(--kd-bottom-nav-height) + var(--kd-safe-bottom) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Hero Card */
+.kd-hero {
+  background: linear-gradient(145deg, var(--kd-primary), #115e59);
+  color: var(--kd-on-primary);
+  border-radius: var(--kd-radius-lg);
+  padding: 20px;
+  box-shadow: var(--kd-shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kd-hero-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.kd-hero-heading {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.kd-hero-copy {
+  margin: 0;
+  font-size: 0.92rem;
+  opacity: 0.92;
+}
+
+.kd-hero-cta {
+  margin-top: 6px;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--kd-radius-pill);
+  background-color: var(--kd-surface-container);
+  color: var(--kd-primary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: var(--kd-shadow-sm);
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.kd-hero-cta:active {
+  transform: scale(0.97);
+}
+
+/* Section & Cards */
+.kd-section-title {
+  margin: 4px 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--kd-on-surface);
+}
+
+.kd-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kd-card {
+  background-color: var(--kd-surface-container);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  border-radius: var(--kd-radius-md);
+  padding: 16px;
+  box-shadow: var(--kd-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  min-height: 96px;
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+
+.kd-card:active {
+  transform: scale(0.98);
+}
+
+.kd-card-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.kd-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--kd-on-surface);
+}
+
+.kd-card-sub {
+  font-size: 0.8rem;
+  color: var(--kd-on-surface-muted);
+}
+
+.kd-panel {
+  background-color: var(--kd-surface-container);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  border-radius: var(--kd-radius-md);
+  padding: 18px;
+  box-shadow: var(--kd-shadow-sm);
+}
+
+.kd-panel h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.kd-panel p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--kd-on-surface-muted);
+}
+
+/* Android Material 3 Bottom Navigation Bar */
+.kd-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 540px;
+  height: calc(var(--kd-bottom-nav-height) + var(--kd-safe-bottom));
+  padding: 6px 8px var(--kd-safe-bottom);
+  background-color: var(--kd-surface-container);
+  border-top: 1px solid rgba(203, 213, 225, 0.75);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  z-index: 30;
+}
+
+.kd-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  color: var(--kd-on-surface-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.kd-nav-pill {
+  width: 56px;
+  height: 30px;
+  border-radius: var(--kd-radius-pill);
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.kd-nav-item.is-active {
+  color: var(--kd-on-surface);
+  font-weight: 700;
+}
+
+.kd-nav-item.is-active .kd-nav-pill {
+  background-color: var(--kd-primary-container);
+  color: var(--kd-on-primary-container);
+}
+
+/* Tablet & Desktop framing */
+@media (min-width: 600px) {
+  .kd-shell {
+    border-left: 1px solid rgba(203, 213, 225, 0.6);
+    border-right: 1px solid rgba(203, 213, 225, 0.6);
+    box-shadow: var(--kd-shadow-md);
+  }
+}
