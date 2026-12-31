@@ -5,3 +5,9 @@ export {
   logKindnessAct,
 } from './kindnessService'
 export { readStorage, writeStorage, removeStorage } from './storageService'
+export {
+  loadUserProfile,
+  registerUser,
+  clearUserProfile,
+  type UserProfile,
+} from './authService'

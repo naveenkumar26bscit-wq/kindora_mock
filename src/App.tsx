@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
 import { BottomNavBar, InfoPanel, SplashScreen, TopAppBar } from './components'
-import { ActivityPage, ExplorePage, HomePage, ProfilePage, WelcomePage } from './pages'
+import { ActivityPage, ExplorePage, HomePage, ProfilePage, RegisterPage, WelcomePage } from './pages'
 import { DEFAULT_QUICK_ACTIONS, loadKindoraState, logKindnessAct } from './services'
 import type { KindoraAppState, QuickActionItem, TabId } from './types'
 import './App.css'
 
-type ScreenMode = 'welcome' | 'login' | 'app'
+type ScreenMode = 'welcome' | 'register' | 'login' | 'app'
 
 export function App() {
   const [screen, setScreen] = useState<ScreenMode>('welcome')
@@ -38,20 +38,28 @@ export function App() {
 
       {screen === 'welcome' && (
         <WelcomePage
-          onGetStarted={() => {
-            setActiveTab('home')
-            setScreen('app')
-          }}
+          onGetStarted={() => setScreen('register')}
           onLogin={() => setScreen('login')}
         />
       )}
 
+      {screen === 'register' && (
+        <RegisterPage
+          onBack={() => setScreen('welcome')}
+          onGoToLogin={() => setScreen('login')}
+          onRegistered={() => {
+            setActiveTab('home')
+            setScreen('app')
+          }}
+        />
+      )}
+
       {screen === 'login' && (
-        <div className="kd-welcome">
+        <div className="kd-auth">
           <div className="kd-stack">
             <InfoPanel
               title="Log In to Kindora"
-              description="Authentication screen is ready for the next step. Continue to explore the app or return to welcome."
+              description="Authentication screen is ready for the next step. Continue to explore the app or create a new account."
             />
             <button
               type="button"
@@ -66,6 +74,13 @@ export function App() {
             <button
               type="button"
               className="kd-btn kd-btn-secondary kd-btn-block"
+              onClick={() => setScreen('register')}
+            >
+              Create Account
+            </button>
+            <button
+              type="button"
+              className="kd-btn kd-btn-surface kd-btn-block"
               onClick={() => setScreen('welcome')}
             >
               Back to Welcome
