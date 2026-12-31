@@ -34,12 +34,8 @@
   width: 36px;
   height: 36px;
   border-radius: var(--kd-radius-sm);
-  background: linear-gradient(135deg, var(--kd-primary), #14b8a6);
-  color: var(--kd-on-primary);
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-  font-size: 1.05rem;
+  display: block;
+  object-fit: cover;
   box-shadow: var(--kd-shadow-sm);
 }
 
@@ -186,6 +182,27 @@
   margin: 0;
   font-size: 0.92rem;
   color: var(--kd-on-surface-muted);
+}
+
+.kd-entry-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kd-entry-item {
+  padding: 10px 12px;
+  border-radius: var(--kd-radius-sm);
+  background-color: var(--kd-surface-variant);
+  font-size: 0.88rem;
+  color: var(--kd-on-surface);
+}
+
+.kd-entry-title {
+  font-weight: 500;
 }
 
 /* Android Material 3 Bottom Navigation Bar */
