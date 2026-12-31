@@ -22,6 +22,8 @@
   background-color: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--kd-outline);
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .kd-brand {
@@ -61,10 +63,12 @@
 /* Main scrollable content */
 .kd-main {
   flex: 1;
-  padding: 18px 16px calc(var(--kd-bottom-nav-height) + var(--kd-safe-bottom) + 22px);
+  padding: 16px max(16px, env(safe-area-inset-left, 0px))
+    calc(var(--kd-bottom-nav-height) + var(--kd-safe-bottom) + 22px)
+    max(16px, env(safe-area-inset-right, 0px));
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 /* Hero Card */
@@ -224,6 +228,159 @@
   font-weight: 500;
 }
 
+/* Filter Chip Strip (Explore) */
+.kd-chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 0 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kd-chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+.kd-chip {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--kd-radius-pill);
+  border: 1px solid var(--kd-outline);
+  background-color: var(--kd-surface-container);
+  color: var(--kd-on-surface-muted);
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-xs);
+  font-weight: 700;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.kd-chip.is-selected {
+  background: linear-gradient(135deg, var(--kd-primary), var(--kd-primary-light));
+  color: var(--kd-on-primary);
+  border-color: transparent;
+}
+
+.kd-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kd-list-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+  padding: 14px 16px;
+  border-radius: var(--kd-radius-md);
+  background-color: var(--kd-surface-container);
+  border: 1px solid var(--kd-outline);
+  box-shadow: var(--kd-shadow-sm);
+  text-align: left;
+}
+
+.kd-list-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.kd-list-card-title {
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-base);
+  font-weight: 700;
+  color: var(--kd-on-surface);
+}
+
+.kd-list-card-sub {
+  font-size: 0.8rem;
+  color: var(--kd-on-surface-muted);
+}
+
+.kd-pill-tag {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border-radius: var(--kd-radius-pill);
+  background-color: var(--kd-accent-container);
+  color: var(--kd-on-accent-container);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Stat Row (Activity) */
+.kd-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kd-stat-card {
+  padding: 14px 16px;
+  border-radius: var(--kd-radius-md);
+  background-color: var(--kd-surface-container);
+  border: 1px solid var(--kd-outline);
+  box-shadow: var(--kd-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kd-stat-value {
+  font-family: var(--kd-font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--kd-primary);
+}
+
+.kd-stat-label {
+  font-size: 0.78rem;
+  color: var(--kd-on-surface-muted);
+}
+
+/* Toggle Rows (Profile) */
+.kd-pref-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 14px;
+  border-radius: var(--kd-radius-sm);
+  background-color: var(--kd-surface-variant);
+  border: 1px solid rgba(196, 181, 253, 0.35);
+  text-align: left;
+}
+
+.kd-pref-toggle {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 26px;
+  border-radius: var(--kd-radius-pill);
+  background-color: #cbd5e1;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.18s ease;
+}
+
+.kd-pref-toggle.is-on {
+  background-color: var(--kd-primary);
+  justify-content: flex-end;
+}
+
+.kd-pref-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+}
+
 /* Android Material 3 Bottom Navigation Bar */
 .kd-bottom-nav {
   position: fixed;
@@ -272,6 +429,39 @@
 .kd-nav-item.is-active .kd-nav-pill {
   background: linear-gradient(135deg, var(--kd-primary-container), var(--kd-accent-container));
   color: var(--kd-primary);
+}
+
+/* Compact Android Phones (< 360px) */
+@media (max-width: 359px) {
+  .kd-main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .kd-quick-grid {
+    gap: 10px;
+  }
+
+  .kd-card {
+    padding: 13px;
+    min-height: 98px;
+  }
+
+  .kd-nav-pill {
+    width: 48px;
+  }
+}
+
+/* Short Landscape Android Viewports */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --kd-top-bar-height: 52px;
+    --kd-bottom-nav-height: 60px;
+  }
+
+  .kd-hero {
+    padding: 16px;
+  }
 }
 
 /* Tablet & Desktop framing */

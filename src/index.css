@@ -28,7 +28,8 @@
   --kd-text-sm: 0.875rem;
   --kd-text-base: 0.95rem;
   --kd-text-lg: 1.15rem;
-  --kd-text-xl: 1.5rem;
+  --kd-text-xl: clamp(1.3rem, 5.2vw, 1.55rem);
+  --kd-touch-min: 48px;
 
   /* Consistent Radii & Elevation */
   --kd-radius-sm: 12px;
@@ -70,6 +71,8 @@ body,
   padding: 0;
   min-height: 100dvh;
   width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
   background: linear-gradient(180deg, #f5f3ff 0%, #f0f9ff 100%);
 }
 
@@ -90,6 +93,8 @@ button {
   background: none;
   padding: 0;
   touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 button:focus-visible,
@@ -104,8 +109,8 @@ a:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 46px;
-  padding: 10px 20px;
+  min-height: var(--kd-touch-min);
+  padding: 12px 20px;
   border-radius: var(--kd-radius-pill);
   font-family: var(--kd-font-display);
   font-size: var(--kd-text-sm);
@@ -132,4 +137,13 @@ a:focus-visible {
 .kd-btn-secondary {
   background-color: var(--kd-accent-container);
   color: var(--kd-on-accent-container);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
