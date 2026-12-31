@@ -1,5 +1,8 @@
-import { FillBlankExercise, InfoPanel } from '../components'
+import { useState } from 'react'
+import { FillBlankExercise, InfoPanel, PoliteQuiz } from '../components'
 import type { KindnessEntry } from '../types'
+
+type PracticeMode = 'fill' | 'quiz'
 
 interface ActivityPageProps {
   streakCount: number
@@ -7,6 +10,8 @@ interface ActivityPageProps {
 }
 
 export function ActivityPage({ streakCount, entries }: ActivityPageProps) {
+  const [mode, setMode] = useState<PracticeMode>('fill')
+
   return (
     <div className="kd-stack">
       <section className="kd-stat-grid" aria-label="Activity summary">
@@ -20,7 +25,28 @@ export function ActivityPage({ streakCount, entries }: ActivityPageProps) {
         </div>
       </section>
 
-      <FillBlankExercise />
+      <div className="kd-context-tabs" role="tablist" aria-label="Practice mode">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'fill'}
+          className={`kd-context-tab ${mode === 'fill' ? 'is-selected' : ''}`}
+          onClick={() => setMode('fill')}
+        >
+          Fill in the Blank
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mode === 'quiz'}
+          className={`kd-context-tab ${mode === 'quiz' ? 'is-selected' : ''}`}
+          onClick={() => setMode('quiz')}
+        >
+          Multiple Choice
+        </button>
+      </div>
+
+      {mode === 'fill' ? <FillBlankExercise /> : <PoliteQuiz />}
 
       <InfoPanel
         title="Your Activity"

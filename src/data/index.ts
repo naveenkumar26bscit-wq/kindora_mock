@@ -16,4 +16,9 @@ export {
   type VocabCategory,
   type VocabItem,
 } from './vocabulary'
-export { FILL_BLANK_EXERCISES, type FillBlankItem } from './exercises'
+export {
+  FILL_BLANK_EXERCISES,
+  MULTIPLE_CHOICE_QUIZ,
+  type FillBlankItem,
+  type QuizQuestion,
+} from './exercises'
