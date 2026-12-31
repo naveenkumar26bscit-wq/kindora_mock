@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import {
   BookOpen,
   CheckCircle2,
@@ -6,6 +6,7 @@ import {
   Clock,
   Heart,
   MessageCircleHeart,
+  Plus,
   Sparkles,
   Users,
 } from 'lucide-react'
@@ -17,7 +18,7 @@ interface HomePageProps {
   userName?: string
   streakCount: number
   quickActions: QuickActionItem[]
-  onLogAct: () => void
+  onLogAct: (customTitle?: string) => void
   onSelectAction: (item: QuickActionItem) => void
   onOpenExplore: () => void
 }
@@ -68,6 +69,14 @@ export function HomePage({
   const [completedIds, setCompletedIds] = useState<string[]>(
     () => loadProgress().completedLessonIds,
   )
+  const [actNote, setActNote] = useState('')
+
+  const handleSubmitAct = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!actNote.trim()) return
+    onLogAct(actNote.trim())
+    setActNote('')
+  }
 
   const displayName = userName?.trim() || 'Friend'
   const lessonDoneCount = LESSONS.filter((lesson) => completedIds.includes(lesson.id)).length
@@ -111,10 +120,32 @@ export function HomePage({
           <div className="kd-progress-fill" style={{ width: `${progressPercent}%` }} />
         </div>
 
-        <button type="button" className="kd-btn kd-btn-surface kd-hero-cta" onClick={onLogAct}>
+        <button type="button" className="kd-btn kd-btn-surface kd-hero-cta" onClick={() => onLogAct()}>
           Log Today&apos;s Act
         </button>
       </section>
+
+      <form className="kd-fav-form" onSubmit={handleSubmitAct} aria-label="Log custom kindness act">
+        <div className="kd-input-wrap kd-fav-input-wrap">
+          <input
+            type="text"
+            className="kd-input"
+            placeholder="Log a polite request you used today…"
+            aria-label="Custom kindness act note"
+            value={actNote}
+            onChange={(event) => setActNote(event.target.value)}
+          />
+        </div>
+        <button
+          type="submit"
+          className="kd-btn kd-btn-primary kd-fav-add-btn"
+          disabled={!actNote.trim()}
+          aria-label="Log act"
+        >
+          <Plus size={18} aria-hidden="true" />
+          <span>Log</span>
+        </button>
+      </form>
 
       <div className="kd-section-head">
         <h2 className="kd-section-title">Learning Categories</h2>

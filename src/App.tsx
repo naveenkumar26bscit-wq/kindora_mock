@@ -48,8 +48,8 @@ export function App() {
     window.scrollTo({ top: 0, behavior: 'auto' })
   }, [activeTab, screen])
 
-  const handleLogAct = () => {
-    setAppState((current) => logKindnessAct(current))
+  const handleLogAct = (customTitle?: string) => {
+    setAppState((current) => logKindnessAct(current, customTitle))
   }
 
   const handleSelectAction = (item: QuickActionItem) => {
