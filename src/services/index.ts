@@ -17,6 +17,7 @@ export {
   toggleCompletedLesson,
   recordQuizAttempt,
   recordFillBlankBest,
+  resetProgress,
   type LearningProgress,
   type QuizAttempt,
 } from './progressService'

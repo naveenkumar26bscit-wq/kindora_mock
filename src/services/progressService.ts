@@ -72,3 +72,14 @@ export function recordFillBlankBest(score: number, total: number): LearningProgr
   saveProgress(next)
   return next
 }
+
+export function resetProgress(): LearningProgress {
+  const fresh: LearningProgress = {
+    completedLessonIds: [],
+    quizAttempts: [],
+    bestQuizPercent: 0,
+    fillBlankBestPercent: 0,
+  }
+  saveProgress(fresh)
+  return fresh
+}

@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Bell, Info, LogOut, Moon, Sun } from 'lucide-react'
+import { Bell, Info, LogOut, Moon, RotateCcw, Sun } from 'lucide-react'
 import {
   applyTheme,
   loadSettings,
+  resetProgress,
   saveSettings,
   type KindoraSettings,
 } from '../services'
@@ -13,6 +14,15 @@ interface SettingsSectionProps {
 
 export function SettingsSection({ onLogout }: SettingsSectionProps) {
   const [settings, setSettings] = useState<KindoraSettings>(() => loadSettings())
+  const [resetDone, setResetDone] = useState(false)
+  const [confirmReset, setConfirmReset] = useState(false)
+
+  const handleConfirmReset = () => {
+    resetProgress()
+    setConfirmReset(false)
+    setResetDone(true)
+    window.setTimeout(() => setResetDone(false), 2400)
+  }
 
   const updateSetting = (key: keyof KindoraSettings) => {
     setSettings((current) => {
@@ -135,6 +145,33 @@ export function SettingsSection({ onLogout }: SettingsSectionProps) {
             <strong>Android-First</strong>
           </div>
         </div>
+
+        {confirmReset ? (
+          <div className="kd-info-row">
+            <span>Clear all lesson &amp; quiz progress?</span>
+            <div className="kd-fav-actions">
+              <button
+                type="button"
+                className="kd-link-subtle"
+                onClick={() => setConfirmReset(false)}
+              >
+                Cancel
+              </button>
+              <button type="button" className="kd-link-subtle" onClick={handleConfirmReset}>
+                Confirm
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="kd-btn kd-btn-secondary kd-btn-block"
+            onClick={() => setConfirmReset(true)}
+          >
+            <RotateCcw size={18} aria-hidden="true" />
+            <span>{resetDone ? 'Progress Reset!' : 'Reset Learning Progress'}</span>
+          </button>
+        )}
 
         <button type="button" className="kd-btn kd-btn-danger kd-btn-block" onClick={onLogout}>
           <LogOut size={18} aria-hidden="true" />
