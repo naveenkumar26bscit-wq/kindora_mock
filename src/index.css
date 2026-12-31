@@ -148,9 +148,29 @@ button {
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+input:focus-visible {
   outline: 2px solid var(--kd-accent-strong);
   outline-offset: 2px;
+}
+
+.kd-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 200;
+  padding: 10px 16px;
+  border-radius: var(--kd-radius-pill);
+  background-color: var(--kd-primary);
+  color: #ffffff;
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.kd-skip-link:focus {
+  left: 12px;
 }
 
 /* Consistent Reusable Buttons */

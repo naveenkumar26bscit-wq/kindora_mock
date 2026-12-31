@@ -98,9 +98,12 @@ export function App() {
 
       {screen === 'app' && (
         <div className="kd-shell">
+          <a href="#main-content" className="kd-skip-link">
+            Skip to main content
+          </a>
           <TopAppBar streakCount={appState.streakCount} />
 
-          <main className="kd-main">
+          <main id="main-content" className="kd-main" tabIndex={-1}>
             {activeTab === 'home' && (
               <HomePage
                 userName={userProfile?.name}
