@@ -93,6 +93,8 @@ kindora_mock/
 │   │   ├── ActionCard.tsx
 │   │   ├── BottomNavBar.tsx     # 5-tab Material 3 navigation bar
 │   │   ├── ContextRequestsSection.tsx
+│   │   ├── DailyTipCard.tsx
+│   │   ├── ErrorBoundary.tsx
 │   │   ├── FavoritesSection.tsx
 │   │   ├── FillBlankExercise.tsx
 │   │   ├── InfoPanel.tsx
@@ -102,6 +104,8 @@ kindora_mock/
 │   │   ├── SentenceGenerator.tsx
 │   │   ├── SettingsSection.tsx
 │   │   ├── SplashScreen.tsx
+│   │   ├── StreakMilestones.tsx
+│   │   ├── ToneComparison.tsx
 │   │   ├── TopAppBar.tsx
 │   │   └── VocabularySection.tsx
 │   ├── data/                    # Structured lessons, modals, vocab, & quizzes
@@ -118,6 +122,7 @@ kindora_mock/
 │   ├── App.css                  # Component & responsive Android layout styles
 │   └── index.css                # Design tokens, typography, light/dark themes
 ├── ANDROID_BUILD.md             # Local Android SDK & APK build instructions
+├── CHANGELOG.md                 # Release history (v0.1.0)
 ├── capacitor.config.ts          # Capacitor Android configuration
 └── vite.config.ts               # Vite build configuration (base: './')
 ```
