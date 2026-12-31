@@ -1,6 +1,7 @@
 .kd-shell {
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
   max-width: 540px;
@@ -637,6 +638,7 @@
 }
 
 .kd-welcome {
+  min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
   max-width: 540px;
@@ -761,6 +763,7 @@
 
 /* Auth / Registration Forms */
 .kd-auth {
+  min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
   max-width: 540px;
