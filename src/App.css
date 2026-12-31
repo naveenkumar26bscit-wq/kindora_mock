@@ -2150,3 +2150,32 @@
   font-weight: 500;
   color: var(--kd-on-surface);
 }
+
+/* Direct vs Polite Rewrites */
+.kd-rewrite-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 13px;
+  border-radius: var(--kd-radius-sm);
+  background-color: var(--kd-surface-variant);
+  border: 1px solid var(--kd-outline);
+}
+
+.kd-rewrite-direct {
+  font-size: var(--kd-text-xs);
+  color: #dc2626;
+  text-decoration: line-through;
+}
+
+.kd-rewrite-arrow {
+  color: var(--kd-primary);
+  transform: rotate(90deg);
+}
+
+.kd-rewrite-polite {
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-sm);
+  font-weight: 700;
+  color: var(--kd-on-surface);
+}

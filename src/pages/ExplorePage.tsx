@@ -4,6 +4,7 @@ import {
   InfoPanel,
   PoliteRequestsSection,
   SentenceGenerator,
+  ToneComparison,
   VocabularySection,
 } from '../components'
 
@@ -43,6 +44,8 @@ export function ExplorePage() {
       <PoliteRequestsSection />
 
       <ContextRequestsSection />
+
+      <ToneComparison />
 
       <VocabularySection />
 
