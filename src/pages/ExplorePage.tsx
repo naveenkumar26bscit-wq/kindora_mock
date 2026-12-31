@@ -3,6 +3,7 @@ import {
   ContextRequestsSection,
   InfoPanel,
   PoliteRequestsSection,
+  SentenceGenerator,
   VocabularySection,
 } from '../components'
 
@@ -36,6 +37,8 @@ export function ExplorePage() {
         title="Explore Kindora"
         description="Practice polite requests across three skill levels and browse community circles."
       />
+
+      <SentenceGenerator />
 
       <PoliteRequestsSection />
 

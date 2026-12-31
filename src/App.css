@@ -1490,3 +1490,67 @@
   font-weight: 500;
   color: var(--kd-on-surface);
 }
+
+/* Interactive Sentence Generator */
+.kd-gen-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--kd-radius-lg);
+  background-color: var(--kd-surface-container);
+  border: 1.5px solid var(--kd-outline-strong);
+  box-shadow: var(--kd-shadow-md);
+}
+
+.kd-gen-heading {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--kd-primary);
+}
+
+.kd-gen-card .kd-link-subtle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.kd-gen-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kd-gen-label {
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-xs);
+  font-weight: 700;
+  color: var(--kd-on-surface-muted);
+}
+
+.kd-gen-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kd-gen-output {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: var(--kd-radius-md);
+  background: linear-gradient(135deg, #f5f3ff 0%, #e0f2fe 100%);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+}
+
+.kd-gen-sentence {
+  margin: 0;
+  font-family: var(--kd-font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--kd-on-surface);
+}
