@@ -12,6 +12,65 @@ export interface PoliteLesson {
 
 export const POLITE_LEVELS: PoliteLevel[] = ['Beginner', 'Intermediate', 'Advanced']
 
+export interface ModalGuideItem {
+  id: 'could' | 'would' | 'can' | 'may'
+  word: string
+  tone: string
+  whenToUse: string
+  pattern: string
+  examples: {
+    situation: string
+    sentence: string
+  }[]
+}
+
+export const MODAL_GUIDE: ModalGuideItem[] = [
+  {
+    id: 'could',
+    word: 'Could',
+    tone: 'Polite & Everyday',
+    whenToUse: 'Use "could" for friendly, respectful requests with classmates, coworkers, or strangers.',
+    pattern: 'Could you + action verb...?',
+    examples: [
+      { situation: 'Class', sentence: 'Could you share the notes from today?' },
+      { situation: 'Shop', sentence: 'Could you help me find this book?' },
+    ],
+  },
+  {
+    id: 'would',
+    word: 'Would',
+    tone: 'Warm & Respectful',
+    whenToUse: 'Use "would" when asking for a bigger favor or when you want to sound extra considerate.',
+    pattern: 'Would you mind + verb-ing...? / Would you + verb...?',
+    examples: [
+      { situation: 'Teamwork', sentence: 'Would you mind reviewing my draft when you have time?' },
+      { situation: 'Home', sentence: 'Would you pass the water bottle, please?' },
+    ],
+  },
+  {
+    id: 'can',
+    word: 'Can',
+    tone: 'Casual & Easy',
+    whenToUse: 'Use "can" with close friends, family, or people you know well in relaxed situations.',
+    pattern: 'Can you / Can I + action verb...?',
+    examples: [
+      { situation: 'Friend', sentence: 'Can you text me when you reach home?' },
+      { situation: 'Group', sentence: 'Can I sit here?' },
+    ],
+  },
+  {
+    id: 'may',
+    word: 'May',
+    tone: 'Formal & Courteous',
+    whenToUse: 'Use "may" to politely ask for permission in formal settings like offices, classrooms, or meetings.',
+    pattern: 'May I + action verb...?',
+    examples: [
+      { situation: 'Meeting', sentence: 'May I ask a quick question?' },
+      { situation: 'Office', sentence: 'May I step out for five minutes?' },
+    ],
+  },
+]
+
 export const POLITE_LESSONS: PoliteLesson[] = [
   {
     id: 'beg-please-could',

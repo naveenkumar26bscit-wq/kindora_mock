@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CheckCircle2, ChevronDown, ChevronUp, Clock, MessageSquareHeart } from 'lucide-react'
 import { POLITE_LESSONS, POLITE_LEVELS, type PoliteLevel } from '../data'
+import { PoliteModalsGuide } from './PoliteModalsGuide'
 
 type LevelFilter = 'All' | PoliteLevel
 
@@ -33,6 +34,8 @@ export function PoliteRequestsSection() {
           {completedIds.length}/{POLITE_LESSONS.length} done
         </span>
       </div>
+
+      <PoliteModalsGuide />
 
       <div className="kd-chip-row" role="tablist" aria-label="Lesson difficulty level">
         {FILTERS.map((level) => {

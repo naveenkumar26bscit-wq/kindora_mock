@@ -1212,3 +1212,131 @@
   font-weight: 700;
   color: var(--kd-on-surface);
 }
+
+/* Modal Verbs Quick Guide (Could, Would, Can, May) */
+.kd-modal-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kd-modal-guide-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-sm);
+  font-weight: 700;
+  color: var(--kd-primary);
+}
+
+.kd-modal-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.kd-modal-tab {
+  min-height: 44px;
+  border-radius: var(--kd-radius-sm);
+  border: 1px solid var(--kd-outline);
+  background-color: var(--kd-surface-container);
+  color: var(--kd-on-surface-muted);
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-sm);
+  font-weight: 700;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.kd-modal-tab.is-selected {
+  background: linear-gradient(135deg, var(--kd-primary), var(--kd-primary-light));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: var(--kd-shadow-sm);
+}
+
+.kd-modal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--kd-radius-md);
+  background-color: var(--kd-surface-container);
+  border: 1px solid var(--kd-outline-strong);
+  box-shadow: var(--kd-shadow-sm);
+}
+
+.kd-modal-word {
+  font-family: var(--kd-font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--kd-on-surface);
+}
+
+.kd-modal-desc {
+  margin: 0;
+  font-size: var(--kd-text-sm);
+  color: var(--kd-on-surface-muted);
+}
+
+.kd-modal-pattern {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--kd-radius-sm);
+  background-color: var(--kd-surface-variant);
+}
+
+.kd-modal-pattern-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--kd-primary);
+}
+
+.kd-modal-pattern code {
+  font-family: var(--kd-font-sans);
+  font-size: var(--kd-text-sm);
+  font-weight: 600;
+  color: var(--kd-on-surface);
+}
+
+.kd-modal-examples {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kd-modal-example {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--kd-radius-sm);
+  border-left: 3px solid var(--kd-accent-strong);
+  background-color: #f8fbff;
+  font-size: var(--kd-text-sm);
+  color: var(--kd-on-surface);
+}
+
+.kd-modal-sit {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--kd-accent-strong);
+}
+
+.kd-modal-scale {
+  margin: 2px 0 0;
+  padding-top: 8px;
+  border-top: 1px dashed var(--kd-outline);
+  font-size: var(--kd-text-xs);
+  font-weight: 600;
+  color: var(--kd-on-surface-muted);
+  text-align: center;
+}
