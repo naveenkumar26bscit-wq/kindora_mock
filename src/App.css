@@ -1111,3 +1111,104 @@
   align-items: center;
   gap: 3px;
 }
+
+/* Polite Request Learning Section */
+.kd-polite-card {
+  border-radius: var(--kd-radius-md);
+  background-color: var(--kd-surface-container);
+  border: 1px solid var(--kd-outline);
+  box-shadow: var(--kd-shadow-sm);
+  overflow: hidden;
+}
+
+.kd-polite-card.is-done {
+  border-color: var(--kd-outline-strong);
+}
+
+.kd-polite-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.kd-polite-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.kd-level-badge {
+  font-family: var(--kd-font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--kd-radius-pill);
+}
+
+.kd-level-badge.is-beginner {
+  background-color: var(--kd-accent-container);
+  color: var(--kd-on-accent-container);
+}
+
+.kd-level-badge.is-intermediate {
+  background-color: var(--kd-primary-container);
+  color: var(--kd-on-primary-container);
+}
+
+.kd-level-badge.is-advanced {
+  background: linear-gradient(135deg, var(--kd-primary), var(--kd-primary-light));
+  color: #ffffff;
+}
+
+.kd-done-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--kd-primary);
+}
+
+.kd-polite-chevron {
+  flex: 0 0 auto;
+  color: var(--kd-on-surface-muted);
+  display: inline-flex;
+}
+
+.kd-polite-body {
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid rgba(216, 226, 240, 0.7);
+}
+
+.kd-polite-scenario,
+.kd-polite-tip {
+  margin: 0;
+  font-size: var(--kd-text-sm);
+  color: var(--kd-on-surface-muted);
+}
+
+.kd-polite-scenario {
+  padding-top: 12px;
+}
+
+.kd-polite-phrase {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--kd-radius-sm);
+  border-left: 3px solid var(--kd-primary);
+  background: linear-gradient(135deg, #f5f3ff, #e0f2fe);
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-sm);
+  font-weight: 700;
+  color: var(--kd-on-surface);
+}

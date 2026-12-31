@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { InfoPanel } from '../components'
+import { InfoPanel, PoliteRequestsSection } from '../components'
 
 type FilterId = 'All' | 'Nearby' | 'Online' | 'Daily'
 
@@ -29,9 +29,12 @@ export function ExplorePage() {
     <div className="kd-stack">
       <InfoPanel
         title="Explore Kindora"
-        description="Browse touch-friendly community circles and daily kindness prompts."
+        description="Practice polite requests across three skill levels and browse community circles."
       />
 
+      <PoliteRequestsSection />
+
+      <h2 className="kd-section-title">Community Circles</h2>
       <div className="kd-chip-row" role="tablist" aria-label="Filter circles">
         {FILTERS.map((item) => {
           const isSelected = filter === item
