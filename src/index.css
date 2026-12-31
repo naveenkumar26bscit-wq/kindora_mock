@@ -88,22 +88,40 @@
   box-sizing: border-box;
 }
 
-html,
-body,
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: linear-gradient(180deg, #f5f3ff 0%, #f0f9ff 100%);
+  color: var(--kd-on-surface);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+  overflow-y: visible;
+  touch-action: pan-y;
+  background: linear-gradient(180deg, #f5f3ff 0%, #f0f9ff 100%);
+  color: var(--kd-on-surface);
+}
+
 #root {
   margin: 0;
   padding: 0;
   min-height: 100dvh;
   width: 100%;
-  overflow-x: hidden;
-  overscroll-behavior-y: contain;
-  background: linear-gradient(180deg, #f5f3ff 0%, #f0f9ff 100%);
   color: var(--kd-on-surface);
 }
 
 :root[data-theme='dark'] html,
-:root[data-theme='dark'] body,
-:root[data-theme='dark'] #root {
+:root[data-theme='dark'] body {
   background: linear-gradient(180deg, #0f1021 0%, #101b33 100%);
 }
 
@@ -123,7 +141,7 @@ button {
   border: none;
   background: none;
   padding: 0;
-  touch-action: manipulation;
+  touch-action: pan-y manipulation;
   user-select: none;
   -webkit-user-select: none;
 }

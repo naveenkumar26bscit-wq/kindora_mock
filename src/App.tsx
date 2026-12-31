@@ -44,6 +44,10 @@ export function App() {
     }
   }, [])
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [activeTab, screen])
+
   const handleLogAct = () => {
     setAppState((current) => logKindnessAct(current))
   }
