@@ -152,7 +152,9 @@
 }
 
 .kd-card-icon {
-  font-size: 1.35rem;
+  display: inline-flex;
+  align-items: center;
+  color: var(--kd-primary);
   line-height: 1;
 }
 

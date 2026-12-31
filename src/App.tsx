@@ -1,26 +1,49 @@
-import { useState } from 'react'
+import { useState, type ComponentType } from 'react'
+import {
+  BookOpen,
+  Compass,
+  HeartHandshake,
+  Home,
+  Sparkles,
+  Target,
+  User,
+  Users,
+} from 'lucide-react'
 import './App.css'
 
 type TabId = 'home' | 'explore' | 'activity' | 'profile'
 
+interface IconProps {
+  size?: number
+  strokeWidth?: number
+  className?: string
+}
+
 interface NavItem {
   id: TabId
   label: string
-  icon: string
+  Icon: ComponentType<IconProps>
+}
+
+interface QuickAction {
+  id: string
+  Icon: ComponentType<IconProps>
+  title: string
+  sub: string
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'home', label: 'Home', icon: '🏠' },
-  { id: 'explore', label: 'Explore', icon: '🧭' },
-  { id: 'activity', label: 'Activity', icon: '✨' },
-  { id: 'profile', label: 'Profile', icon: '👤' },
+  { id: 'home', label: 'Home', Icon: Home },
+  { id: 'explore', label: 'Explore', Icon: Compass },
+  { id: 'activity', label: 'Activity', Icon: Sparkles },
+  { id: 'profile', label: 'Profile', Icon: User },
 ]
 
-const QUICK_ACTIONS = [
-  { id: 'checkin', icon: '💚', title: 'Daily Check-In', sub: 'Log a mindful moment' },
-  { id: 'circles', icon: '🤝', title: 'Local Circles', sub: 'Connect nearby' },
-  { id: 'goals', icon: '🎯', title: 'Kindness Goals', sub: '3 active habits' },
-  { id: 'journal', icon: '📝', title: 'Reflections', sub: 'Private notes' },
+const QUICK_ACTIONS: QuickAction[] = [
+  { id: 'checkin', Icon: HeartHandshake, title: 'Daily Check-In', sub: 'Log a mindful moment' },
+  { id: 'circles', Icon: Users, title: 'Local Circles', sub: 'Connect nearby' },
+  { id: 'goals', Icon: Target, title: 'Kindness Goals', sub: '3 active habits' },
+  { id: 'journal', Icon: BookOpen, title: 'Reflections', sub: 'Private notes' },
 ]
 
 export function App() {
@@ -64,18 +87,18 @@ export function App() {
 
             <h2 className="kd-section-title">Quick Actions</h2>
             <section className="kd-quick-grid" aria-label="Quick actions">
-              {QUICK_ACTIONS.map((action) => (
+              {QUICK_ACTIONS.map(({ id, Icon, title, sub }) => (
                 <button
-                  key={action.id}
+                  key={id}
                   type="button"
                   className="kd-card"
                   onClick={() => setActiveTab('explore')}
                 >
                   <span className="kd-card-icon" aria-hidden="true">
-                    {action.icon}
+                    <Icon size={22} strokeWidth={2} />
                   </span>
-                  <span className="kd-card-title">{action.title}</span>
-                  <span className="kd-card-sub">{action.sub}</span>
+                  <span className="kd-card-title">{title}</span>
+                  <span className="kd-card-sub">{sub}</span>
                 </button>
               ))}
             </section>
@@ -114,20 +137,20 @@ export function App() {
       </main>
 
       <nav className="kd-bottom-nav" aria-label="Primary navigation">
-        {NAV_ITEMS.map((item) => {
-          const isActive = activeTab === item.id
+        {NAV_ITEMS.map(({ id, label, Icon }) => {
+          const isActive = activeTab === id
           return (
             <button
-              key={item.id}
+              key={id}
               type="button"
               className={`kd-nav-item ${isActive ? 'is-active' : ''}`}
               aria-current={isActive ? 'page' : undefined}
-              onClick={() => setActiveTab(item.id)}
+              onClick={() => setActiveTab(id)}
             >
               <span className="kd-nav-pill" aria-hidden="true">
-                {item.icon}
+                <Icon size={20} strokeWidth={isActive ? 2.4 : 1.9} />
               </span>
-              <span>{item.label}</span>
+              <span>{label}</span>
             </button>
           )
         })}

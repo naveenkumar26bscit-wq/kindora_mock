@@ -1,0 +1,10 @@
+{
+  "name": "Kindora",
+  "short_name": "Kindora",
+  "description": "Android-first community and daily kindness companion",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e"
+}
