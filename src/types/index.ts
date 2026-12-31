@@ -1,4 +1,4 @@
-export type TabId = 'home' | 'explore' | 'activity' | 'profile'
+export type TabId = 'home' | 'learn' | 'practice' | 'progress' | 'profile'
 
 export type QuickActionIconName = 'heartHandshake' | 'users' | 'target' | 'bookOpen'
 

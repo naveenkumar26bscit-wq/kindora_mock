@@ -1,6 +1,7 @@
 export { HomePage } from './HomePage'
 export { ExplorePage } from './ExplorePage'
 export { ActivityPage } from './ActivityPage'
+export { ProgressPage } from './ProgressPage'
 export { ProfilePage } from './ProfilePage'
 export { WelcomePage } from './WelcomePage'
 export { RegisterPage } from './RegisterPage'

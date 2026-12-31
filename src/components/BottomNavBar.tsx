@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import { Compass, Home, Sparkles, User } from 'lucide-react'
+import { BarChart3, BookOpen, Home, Sparkles, User } from 'lucide-react'
 import type { TabId } from '../types'
 
 interface IconProps {
@@ -15,8 +15,9 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', Icon: Home },
-  { id: 'explore', label: 'Explore', Icon: Compass },
-  { id: 'activity', label: 'Activity', Icon: Sparkles },
+  { id: 'learn', label: 'Learn', Icon: BookOpen },
+  { id: 'practice', label: 'Practice', Icon: Sparkles },
+  { id: 'progress', label: 'Progress', Icon: BarChart3 },
   { id: 'profile', label: 'Profile', Icon: User },
 ]
 

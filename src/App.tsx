@@ -6,6 +6,7 @@ import {
   HomePage,
   LoginPage,
   ProfilePage,
+  ProgressPage,
   RegisterPage,
   WelcomePage,
 } from './pages'
@@ -92,14 +93,18 @@ export function App() {
                 quickActions={DEFAULT_QUICK_ACTIONS}
                 onLogAct={handleLogAct}
                 onSelectAction={handleSelectAction}
-                onOpenExplore={() => setActiveTab('explore')}
+                onOpenExplore={() => setActiveTab('learn')}
               />
             )}
 
-            {activeTab === 'explore' && <ExplorePage />}
+            {activeTab === 'learn' && <ExplorePage />}
 
-            {activeTab === 'activity' && (
+            {activeTab === 'practice' && (
               <ActivityPage streakCount={appState.streakCount} entries={appState.entries} />
+            )}
+
+            {activeTab === 'progress' && (
+              <ProgressPage streakCount={appState.streakCount} entries={appState.entries} />
             )}
 
             {activeTab === 'profile' && <ProfilePage />}

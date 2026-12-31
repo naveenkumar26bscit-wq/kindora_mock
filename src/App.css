@@ -395,7 +395,7 @@
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--kd-outline);
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
   z-index: 30;
 }
@@ -405,16 +405,16 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   min-height: 48px;
   color: var(--kd-on-surface-muted);
-  font-size: var(--kd-text-xs);
+  font-size: 0.68rem;
   font-weight: 500;
 }
 
 .kd-nav-pill {
-  width: 58px;
-  height: 32px;
+  width: 50px;
+  height: 30px;
   border-radius: var(--kd-radius-pill);
   display: grid;
   place-items: center;
@@ -448,7 +448,7 @@
   }
 
   .kd-nav-pill {
-    width: 48px;
+    width: 42px;
   }
 }
 
