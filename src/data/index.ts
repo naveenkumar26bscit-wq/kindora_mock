@@ -10,3 +10,9 @@ export {
   type RequestContextId,
   type ContextRequestPair,
 } from './politeRequests'
+export {
+  VOCAB_CATEGORIES,
+  VOCABULARY_ITEMS,
+  type VocabCategory,
+  type VocabItem,
+} from './vocabulary'
