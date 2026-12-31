@@ -16,3 +16,4 @@ export {
   type VocabCategory,
   type VocabItem,
 } from './vocabulary'
+export { FILL_BLANK_EXERCISES, type FillBlankItem } from './exercises'

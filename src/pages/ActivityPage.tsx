@@ -1,4 +1,4 @@
-import { InfoPanel } from '../components'
+import { FillBlankExercise, InfoPanel } from '../components'
 import type { KindnessEntry } from '../types'
 
 interface ActivityPageProps {
@@ -19,6 +19,8 @@ export function ActivityPage({ streakCount, entries }: ActivityPageProps) {
           <span className="kd-stat-label">Logged Acts</span>
         </div>
       </section>
+
+      <FillBlankExercise />
 
       <InfoPanel
         title="Your Activity"
