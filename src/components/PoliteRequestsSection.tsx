@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { CheckCircle2, ChevronDown, ChevronUp, Clock, MessageSquareHeart } from 'lucide-react'
 import { POLITE_LESSONS, POLITE_LEVELS, type PoliteLevel } from '../data'
+import { loadProgress, toggleCompletedLesson } from '../services'
 import { PoliteModalsGuide } from './PoliteModalsGuide'
 
 type LevelFilter = 'All' | PoliteLevel
@@ -10,17 +11,21 @@ const FILTERS: LevelFilter[] = ['All', ...POLITE_LEVELS]
 export function PoliteRequestsSection() {
   const [selectedLevel, setSelectedLevel] = useState<LevelFilter>('All')
   const [expandedId, setExpandedId] = useState<string>(POLITE_LESSONS[0].id)
-  const [completedIds, setCompletedIds] = useState<string[]>([])
+  const [completedIds, setCompletedIds] = useState<string[]>(
+    () => loadProgress().completedLessonIds,
+  )
 
   const visibleLessons =
     selectedLevel === 'All'
       ? POLITE_LESSONS
       : POLITE_LESSONS.filter((lesson) => lesson.level === selectedLevel)
+  const politeDoneCount = POLITE_LESSONS.filter((lesson) =>
+    completedIds.includes(lesson.id),
+  ).length
 
   const toggleComplete = (id: string) => {
-    setCompletedIds((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
-    )
+    const next = toggleCompletedLesson(id)
+    setCompletedIds(next.completedLessonIds)
   }
 
   return (
@@ -31,7 +36,7 @@ export function PoliteRequestsSection() {
         </h2>
         <span className="kd-section-meta">
           <MessageSquareHeart size={14} aria-hidden="true" />
-          {completedIds.length}/{POLITE_LESSONS.length} done
+          {politeDoneCount}/{POLITE_LESSONS.length} done
         </span>
       </div>
 

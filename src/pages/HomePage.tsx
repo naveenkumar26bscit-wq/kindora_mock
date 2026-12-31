@@ -10,6 +10,7 @@ import {
   Users,
 } from 'lucide-react'
 import { ActionCard } from '../components'
+import { loadProgress, toggleCompletedLesson } from '../services'
 import type { QuickActionItem } from '../types'
 
 interface HomePageProps {
@@ -64,15 +65,17 @@ export function HomePage({
   onSelectAction,
   onOpenExplore,
 }: HomePageProps) {
-  const [completedIds, setCompletedIds] = useState<string[]>(['listen'])
+  const [completedIds, setCompletedIds] = useState<string[]>(
+    () => loadProgress().completedLessonIds,
+  )
 
   const displayName = userName?.trim() || 'Friend'
-  const progressPercent = Math.round((completedIds.length / LESSONS.length) * 100)
+  const lessonDoneCount = LESSONS.filter((lesson) => completedIds.includes(lesson.id)).length
+  const progressPercent = Math.round((lessonDoneCount / LESSONS.length) * 100)
 
   const toggleLesson = (id: string) => {
-    setCompletedIds((current) =>
-      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
-    )
+    const next = toggleCompletedLesson(id)
+    setCompletedIds(next.completedLessonIds)
   }
 
   return (
@@ -91,8 +94,8 @@ export function HomePage({
           {progressPercent}% of today&apos;s plan complete
         </h2>
         <p className="kd-hero-copy">
-          {completedIds.length} of {LESSONS.length} guided lessons finished. Keep building calm,
-          kind habits.
+          {lessonDoneCount} of {LESSONS.length} guided lessons finished. Keep building calm, kind
+          habits.
         </p>
 
         <div
@@ -133,7 +136,7 @@ export function HomePage({
         <h2 className="kd-section-title">Today&apos;s Lessons</h2>
         <span className="kd-section-meta">
           <BookOpen size={14} aria-hidden="true" />
-          {completedIds.length}/{LESSONS.length}
+          {lessonDoneCount}/{LESSONS.length}
         </span>
       </div>
       <section className="kd-stack" aria-label="Recommended lessons">

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowRight, CheckCircle2, RotateCcw, XCircle } from 'lucide-react'
 import { FILL_BLANK_EXERCISES } from '../data'
+import { recordFillBlankBest } from '../services'
 
 export function FillBlankExercise() {
   const [index, setIndex] = useState(0)
@@ -23,6 +24,7 @@ export function FillBlankExercise() {
 
   const handleNext = () => {
     if (index + 1 >= total) {
+      recordFillBlankBest(score, total)
       setFinished(true)
       return
     }

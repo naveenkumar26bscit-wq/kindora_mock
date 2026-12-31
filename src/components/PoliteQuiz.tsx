@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { ArrowRight, CheckCircle2, HelpCircle, RotateCcw, Trophy, XCircle } from 'lucide-react'
 import { MULTIPLE_CHOICE_QUIZ, type QuizQuestion } from '../data'
-import { readStorage, writeStorage } from '../services'
+import { loadProgress, recordQuizAttempt } from '../services'
 
 const LETTERS = ['A', 'B', 'C', 'D'] as const
-const BEST_SCORE_KEY = 'kindora_quiz_best_v1'
 
 interface AnswerRecord {
   question: QuizQuestion
@@ -18,9 +17,7 @@ export function PoliteQuiz() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const [records, setRecords] = useState<AnswerRecord[]>([])
   const [finished, setFinished] = useState(false)
-  const [bestScore, setBestScore] = useState<number>(() =>
-    readStorage<number>(BEST_SCORE_KEY, 0),
-  )
+  const [bestScore, setBestScore] = useState<number>(() => loadProgress().bestQuizPercent)
 
   const total = pool.length
   const current = pool[index]
@@ -39,11 +36,9 @@ export function PoliteQuiz() {
     setRecords(nextRecords)
 
     if (nextRecords.length === total && pool.length === MULTIPLE_CHOICE_QUIZ.length) {
-      const pct = Math.round((nextRecords.filter((r) => r.isCorrect).length / total) * 100)
-      if (pct > bestScore) {
-        setBestScore(pct)
-        writeStorage(BEST_SCORE_KEY, pct)
-      }
+      const nextCorrect = nextRecords.filter((r) => r.isCorrect).length
+      const nextProgress = recordQuizAttempt(nextCorrect, total)
+      setBestScore(nextProgress.bestQuizPercent)
     }
   }
 

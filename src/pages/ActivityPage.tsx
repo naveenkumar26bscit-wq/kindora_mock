@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { FillBlankExercise, InfoPanel, PoliteQuiz } from '../components'
+import { loadProgress } from '../services'
 import type { KindnessEntry } from '../types'
 
 type PracticeMode = 'fill' | 'quiz'
@@ -11,6 +12,7 @@ interface ActivityPageProps {
 
 export function ActivityPage({ streakCount, entries }: ActivityPageProps) {
   const [mode, setMode] = useState<PracticeMode>('fill')
+  const progress = loadProgress()
 
   return (
     <div className="kd-stack">
@@ -20,8 +22,16 @@ export function ActivityPage({ streakCount, entries }: ActivityPageProps) {
           <span className="kd-stat-label">Current Streak</span>
         </div>
         <div className="kd-stat-card">
-          <span className="kd-stat-value">{entries.length}</span>
-          <span className="kd-stat-label">Logged Acts</span>
+          <span className="kd-stat-value">{progress.completedLessonIds.length}</span>
+          <span className="kd-stat-label">Lessons Done</span>
+        </div>
+        <div className="kd-stat-card">
+          <span className="kd-stat-value">{progress.bestQuizPercent}%</span>
+          <span className="kd-stat-label">Best Quiz</span>
+        </div>
+        <div className="kd-stat-card">
+          <span className="kd-stat-value">{progress.quizAttempts.length}</span>
+          <span className="kd-stat-label">Quiz Attempts</span>
         </div>
       </section>
 
@@ -50,7 +60,7 @@ export function ActivityPage({ streakCount, entries }: ActivityPageProps) {
 
       <InfoPanel
         title="Your Activity"
-        description={`You have logged ${streakCount} ${streakCount === 1 ? 'act' : 'acts'} of kindness. Keep the momentum going!`}
+        description={`You have logged ${streakCount} ${streakCount === 1 ? 'act' : 'acts'} of kindness and completed ${progress.completedLessonIds.length} saved lessons.`}
       >
         {entries.length > 0 && (
           <ul className="kd-entry-list" aria-label="Recent kindness activity">

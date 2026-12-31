@@ -11,3 +11,12 @@ export {
   clearUserProfile,
   type UserProfile,
 } from './authService'
+export {
+  loadProgress,
+  saveProgress,
+  toggleCompletedLesson,
+  recordQuizAttempt,
+  recordFillBlankBest,
+  type LearningProgress,
+  type QuizAttempt,
+} from './progressService'
