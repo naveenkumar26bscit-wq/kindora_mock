@@ -9,7 +9,13 @@ import {
   RegisterPage,
   WelcomePage,
 } from './pages'
-import { DEFAULT_QUICK_ACTIONS, loadKindoraState, logKindnessAct } from './services'
+import {
+  DEFAULT_QUICK_ACTIONS,
+  loadKindoraState,
+  loadUserProfile,
+  logKindnessAct,
+  type UserProfile,
+} from './services'
 import type { KindoraAppState, QuickActionItem, TabId } from './types'
 import './App.css'
 
@@ -19,6 +25,7 @@ export function App() {
   const [screen, setScreen] = useState<ScreenMode>('welcome')
   const [activeTab, setActiveTab] = useState<TabId>('home')
   const [appState, setAppState] = useState<KindoraAppState>(() => loadKindoraState())
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(() => loadUserProfile())
   const [showSplash, setShowSplash] = useState(true)
   const [splashExiting, setSplashExiting] = useState(false)
 
@@ -40,7 +47,8 @@ export function App() {
     setActiveTab(item.targetTab)
   }
 
-  const enterHome = () => {
+  const enterHome = (profile?: UserProfile) => {
+    if (profile) setUserProfile(profile)
     setActiveTab('home')
     setScreen('app')
   }
@@ -79,9 +87,12 @@ export function App() {
           <main className="kd-main">
             {activeTab === 'home' && (
               <HomePage
+                userName={userProfile?.name}
+                streakCount={appState.streakCount}
                 quickActions={DEFAULT_QUICK_ACTIONS}
                 onLogAct={handleLogAct}
                 onSelectAction={handleSelectAction}
+                onOpenExplore={() => setActiveTab('explore')}
               />
             )}
 
