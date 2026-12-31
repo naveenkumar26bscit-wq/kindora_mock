@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { InfoPanel, PoliteRequestsSection } from '../components'
+import { ContextRequestsSection, InfoPanel, PoliteRequestsSection } from '../components'
 
 type FilterId = 'All' | 'Nearby' | 'Online' | 'Daily'
 
@@ -33,6 +33,8 @@ export function ExplorePage() {
       />
 
       <PoliteRequestsSection />
+
+      <ContextRequestsSection />
 
       <h2 className="kd-section-title">Community Circles</h2>
       <div className="kd-chip-row" role="tablist" aria-label="Filter circles">

@@ -1340,3 +1340,100 @@
   color: var(--kd-on-surface-muted);
   text-align: center;
 }
+
+/* Formal vs Informal Context Requests */
+.kd-context-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.kd-context-tab {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--kd-radius-sm);
+  border: 1px solid var(--kd-outline);
+  background-color: var(--kd-surface-container);
+  color: var(--kd-on-surface-muted);
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-xs);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.kd-context-tab.is-selected {
+  background: linear-gradient(135deg, var(--kd-primary), var(--kd-primary-light));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: var(--kd-shadow-sm);
+}
+
+.kd-compare-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--kd-radius-md);
+  background-color: var(--kd-surface-container);
+  border: 1px solid var(--kd-outline);
+  box-shadow: var(--kd-shadow-sm);
+}
+
+.kd-compare-situation {
+  margin: 0;
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-base);
+  font-weight: 700;
+  color: var(--kd-on-surface);
+}
+
+.kd-compare-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 13px;
+  border-radius: var(--kd-radius-sm);
+}
+
+.kd-compare-block.is-formal {
+  background-color: #f5f3ff;
+  border-left: 3px solid var(--kd-primary);
+}
+
+.kd-compare-block.is-informal {
+  background-color: #f0f9ff;
+  border-left: 3px solid var(--kd-accent-strong);
+}
+
+.kd-compare-label {
+  font-family: var(--kd-font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.kd-compare-label.is-formal {
+  color: var(--kd-primary);
+}
+
+.kd-compare-label.is-informal {
+  color: var(--kd-accent-strong);
+}
+
+.kd-compare-text {
+  margin: 0;
+  font-size: var(--kd-text-sm);
+  font-weight: 500;
+  color: var(--kd-on-surface);
+}
+
+.kd-compare-note {
+  margin: 0;
+  font-size: var(--kd-text-xs);
+  color: var(--kd-on-surface-muted);
+}

@@ -127,3 +127,83 @@ export const POLITE_LESSONS: PoliteLesson[] = [
     tip: 'Asking for "one thing" makes it easier for the other person to respond openly.',
   },
 ]
+
+export type RequestContextId = 'College' | 'Home' | 'Workplace' | 'Daily Life'
+
+export interface ContextRequestPair {
+  id: string
+  context: RequestContextId
+  situation: string
+  formal: string
+  informal: string
+  note: string
+}
+
+export const REQUEST_CONTEXTS: RequestContextId[] = ['College', 'Home', 'Workplace', 'Daily Life']
+
+export const CONTEXT_REQUEST_PAIRS: ContextRequestPair[] = [
+  {
+    id: 'col-notes',
+    context: 'College',
+    situation: 'Asking for lecture notes you missed',
+    formal: 'Could you please share the notes from Tuesday’s lecture when you have a moment?',
+    informal: 'Hey, can you send me Tuesday’s notes?',
+    note: 'Use the formal phrasing with professors or new classmates.',
+  },
+  {
+    id: 'col-deadline',
+    context: 'College',
+    situation: 'Requesting a short assignment extension',
+    formal: 'Would it be possible to submit the assignment by Friday afternoon?',
+    informal: 'Can I turn this in on Friday instead?',
+    note: 'Adding "would it be possible" shows respect for academic rules.',
+  },
+  {
+    id: 'home-help',
+    context: 'Home',
+    situation: 'Asking a family member to help carry groceries',
+    formal: 'Would you mind helping me bring in the groceries when you are free?',
+    informal: 'Hey, can you grab a couple of grocery bags?',
+    note: 'At home, informal is natural with close family; formal works nicely with guests or elders.',
+  },
+  {
+    id: 'home-quiet',
+    context: 'Home',
+    situation: 'Asking someone to lower the volume',
+    formal: 'Could we please keep the volume a little lower while I finish my call?',
+    informal: 'Could you turn it down a bit? I’m on a call.',
+    note: 'Explaining why makes either version sound calmer and kinder.',
+  },
+  {
+    id: 'work-review',
+    context: 'Workplace',
+    situation: 'Asking a colleague to review a document',
+    formal: 'When you have a chance, would you be able to review this report before 4 PM?',
+    informal: 'Hey, can you take a quick look at this report today?',
+    note: 'Use formal phrasing with managers, clients, or cross-team stakeholders.',
+  },
+  {
+    id: 'work-leave',
+    context: 'Workplace',
+    situation: 'Requesting time off for an appointment',
+    formal: 'May I take Tuesday morning off for a medical appointment?',
+    informal: 'Is it okay if I step out Tuesday morning?',
+    note: '"May I" keeps workplace permission requests clear and professional.',
+  },
+  {
+    id: 'daily-seat',
+    context: 'Daily Life',
+    situation: 'Asking for a seat in a cafe or bus',
+    formal: 'Excuse me, may I take this seat if it is not taken?',
+    informal: 'Hey, is anyone sitting here?',
+    note: 'Starting with "Excuse me" is an effortless way to sound polite in public.',
+  },
+  {
+    id: 'daily-photo',
+    context: 'Daily Life',
+    situation: 'Asking someone to take a quick photo',
+    formal: 'Excuse me, would you mind taking a quick photo for us?',
+    informal: 'Hey, could you snap a quick pic for us?',
+    note: 'Use formal language with strangers to show warmth and appreciation.',
+  },
+]
