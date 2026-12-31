@@ -1,7 +1,21 @@
 import { useState } from 'react'
-import { CheckCircle2, ChevronDown, ChevronUp, Clock, MessageSquareHeart } from 'lucide-react'
+import {
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  Heart,
+  MessageSquareHeart,
+} from 'lucide-react'
 import { POLITE_LESSONS, POLITE_LEVELS, type PoliteLevel } from '../data'
-import { loadProgress, toggleCompletedLesson } from '../services'
+import {
+  isSentenceFavorite,
+  loadFavorites,
+  loadProgress,
+  toggleCompletedLesson,
+  toggleFavorite,
+  type FavoriteSentence,
+} from '../services'
 import { PoliteModalsGuide } from './PoliteModalsGuide'
 
 type LevelFilter = 'All' | PoliteLevel
@@ -14,6 +28,7 @@ export function PoliteRequestsSection() {
   const [completedIds, setCompletedIds] = useState<string[]>(
     () => loadProgress().completedLessonIds,
   )
+  const [favorites, setFavorites] = useState<FavoriteSentence[]>(() => loadFavorites())
 
   const visibleLessons =
     selectedLevel === 'All'
@@ -105,13 +120,34 @@ export function PoliteRequestsSection() {
                   <p className="kd-polite-tip">
                     <strong>Tip:</strong> {lesson.tip}
                   </p>
-                  <button
-                    type="button"
-                    className={`kd-btn ${isDone ? 'kd-btn-secondary' : 'kd-btn-primary'} kd-btn-block`}
-                    onClick={() => toggleComplete(lesson.id)}
-                  >
-                    {isDone ? 'Completed — Mark Incomplete' : 'Mark Lesson Complete'}
-                  </button>
+                  <div className="kd-gen-actions">
+                    <button
+                      type="button"
+                      className={`kd-btn ${isDone ? 'kd-btn-secondary' : 'kd-btn-primary'}`}
+                      onClick={() => toggleComplete(lesson.id)}
+                    >
+                      {isDone ? 'Completed' : 'Mark Complete'}
+                    </button>
+                    <button
+                      type="button"
+                      className={`kd-btn ${
+                        isSentenceFavorite(lesson.phrase, favorites)
+                          ? 'kd-btn-secondary'
+                          : 'kd-btn-surface'
+                      } kd-fav-toggle-btn`}
+                      aria-pressed={isSentenceFavorite(lesson.phrase, favorites)}
+                      onClick={() =>
+                        setFavorites(toggleFavorite(lesson.phrase, `${lesson.level} Lesson`))
+                      }
+                    >
+                      <Heart
+                        size={17}
+                        fill={isSentenceFavorite(lesson.phrase, favorites) ? 'currentColor' : 'none'}
+                        aria-hidden="true"
+                      />
+                      <span>{isSentenceFavorite(lesson.phrase, favorites) ? 'Saved' : 'Save'}</span>
+                    </button>
+                  </div>
                 </div>
               )}
             </article>

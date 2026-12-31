@@ -1,6 +1,12 @@
 import { useState } from 'react'
-import { Check, Copy, Shuffle, Sparkles } from 'lucide-react'
+import { Check, Copy, Heart, Shuffle, Sparkles } from 'lucide-react'
 import { REQUEST_CONTEXTS, type RequestContextId } from '../data'
+import {
+  isSentenceFavorite,
+  loadFavorites,
+  toggleFavorite,
+  type FavoriteSentence,
+} from '../services'
 
 type ToneId = 'casual' | 'polite' | 'warm' | 'formal'
 
@@ -87,10 +93,16 @@ export function SentenceGenerator() {
   const [addPlease, setAddPlease] = useState(true)
   const [addSoftener, setAddSoftener] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [favorites, setFavorites] = useState<FavoriteSentence[]>(() => loadFavorites())
 
   const goals = GOALS_BY_CONTEXT[context]
   const activeGoal = goals.find((item) => item.id === goalId) ?? goals[0]
   const sentence = capitalize(buildSentence(activeGoal, tone, addPlease, addSoftener))
+  const saved = isSentenceFavorite(sentence, favorites)
+
+  const handleToggleFavorite = () => {
+    setFavorites(toggleFavorite(sentence, `Generator • ${context}`))
+  }
 
   const handleSelectContext = (nextContext: RequestContextId) => {
     setContext(nextContext)
@@ -223,10 +235,21 @@ export function SentenceGenerator() {
         <p className="kd-gen-sentence">&ldquo;{sentence}&rdquo;</p>
       </div>
 
-      <button type="button" className="kd-btn kd-btn-primary kd-btn-block" onClick={handleCopy}>
-        {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
-        <span>{copied ? 'Copied!' : 'Copy Request'}</span>
-      </button>
+      <div className="kd-gen-actions">
+        <button type="button" className="kd-btn kd-btn-primary" onClick={handleCopy}>
+          {copied ? <Check size={18} aria-hidden="true" /> : <Copy size={18} aria-hidden="true" />}
+          <span>{copied ? 'Copied!' : 'Copy'}</span>
+        </button>
+        <button
+          type="button"
+          className={`kd-btn ${saved ? 'kd-btn-secondary' : 'kd-btn-surface'} kd-fav-toggle-btn`}
+          aria-pressed={saved}
+          onClick={handleToggleFavorite}
+        >
+          <Heart size={18} fill={saved ? 'currentColor' : 'none'} aria-hidden="true" />
+          <span>{saved ? 'Saved' : 'Save'}</span>
+        </button>
+      </div>
     </section>
   )
 }

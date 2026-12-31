@@ -20,3 +20,11 @@ export {
   type LearningProgress,
   type QuizAttempt,
 } from './progressService'
+export {
+  loadFavorites,
+  isSentenceFavorite,
+  addFavorite,
+  removeFavorite,
+  toggleFavorite,
+  type FavoriteSentence,
+} from './favoritesService'

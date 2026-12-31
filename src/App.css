@@ -1880,3 +1880,80 @@
   font-size: var(--kd-text-xs);
   color: var(--kd-on-surface-muted);
 }
+
+/* Favorite Sentences */
+.kd-gen-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+}
+
+.kd-fav-toggle-btn {
+  border: 1.5px solid var(--kd-outline);
+}
+
+.kd-fav-form {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.kd-fav-input-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.kd-fav-add-btn {
+  flex: 0 0 auto;
+  padding: 0 16px;
+}
+
+.kd-fav-empty {
+  margin: 0;
+  font-size: var(--kd-text-sm);
+  color: var(--kd-on-surface-muted);
+}
+
+.kd-fav-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--kd-radius-sm);
+  background: linear-gradient(135deg, #f5f3ff, #f0f9ff);
+  border: 1px solid rgba(196, 181, 253, 0.45);
+}
+
+.kd-fav-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.kd-fav-source {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--kd-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kd-fav-text {
+  margin: 0;
+  font-size: var(--kd-text-sm);
+  font-weight: 600;
+  color: var(--kd-on-surface);
+}
+
+.kd-fav-actions {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.kd-remove-btn {
+  color: #dc2626;
+  background-color: #fef2f2;
+}

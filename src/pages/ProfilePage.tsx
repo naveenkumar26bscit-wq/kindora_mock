@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { InfoPanel } from '../components'
+import { FavoritesSection, InfoPanel } from '../components'
 import { readStorage, writeStorage } from '../services'
 
 interface Preferences {
@@ -85,6 +85,8 @@ export function ProfilePage() {
           </button>
         </div>
       </InfoPanel>
+
+      <FavoritesSection />
 
       <InfoPanel
         title="About Kindora"
