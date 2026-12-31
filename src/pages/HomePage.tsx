@@ -9,7 +9,7 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react'
-import { ActionCard } from '../components'
+import { ActionCard, DailyTipCard } from '../components'
 import { loadProgress, toggleCompletedLesson } from '../services'
 import type { QuickActionItem } from '../types'
 
@@ -84,6 +84,8 @@ export function HomePage({
         <span className="kd-greeting-sub">{getGreeting()},</span>
         <h2 className="kd-greeting-name">{displayName}</h2>
       </section>
+
+      <DailyTipCard />
 
       <section className="kd-hero" aria-labelledby="progress-title">
         <div className="kd-hero-top">

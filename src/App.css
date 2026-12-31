@@ -2106,3 +2106,47 @@
 :root[data-theme='dark'] .kd-auth {
   background: linear-gradient(175deg, #0f1021 0%, #151733 55%, #0f1e36 100%);
 }
+
+/* Daily Tip Card */
+.kd-tip-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--kd-radius-md);
+  background: linear-gradient(135deg, var(--kd-primary-container), var(--kd-accent-container));
+  border: 1px solid var(--kd-outline-strong);
+}
+
+.kd-tip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--kd-primary);
+}
+
+.kd-tip-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: var(--kd-radius-pill);
+  background-color: var(--kd-surface-container);
+  color: var(--kd-primary);
+  font-family: var(--kd-font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.kd-tip-text {
+  margin: 0;
+  font-size: var(--kd-text-sm);
+  font-weight: 500;
+  color: var(--kd-on-surface);
+}
