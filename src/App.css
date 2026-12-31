@@ -1777,3 +1777,106 @@
   background-color: #dc2626;
   color: #ffffff;
 }
+
+/* Quiz Score Breakdown & Answer Review */
+.kd-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.kd-result-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 8px;
+  border-radius: var(--kd-radius-sm);
+  gap: 2px;
+}
+
+.kd-result-stat.is-score {
+  background-color: var(--kd-primary-container);
+  color: var(--kd-primary);
+}
+
+.kd-result-stat.is-correct {
+  background-color: #ecfdf5;
+  color: #065f46;
+}
+
+.kd-result-stat.is-wrong {
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+.kd-result-num {
+  font-family: var(--kd-font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.kd-result-lbl {
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.kd-review-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: var(--kd-radius-sm);
+  border-left: 3px solid var(--kd-outline);
+  background-color: var(--kd-surface);
+}
+
+.kd-review-card.is-correct {
+  border-left-color: #059669;
+  background-color: #f0fdf4;
+}
+
+.kd-review-card.is-wrong {
+  border-left-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.kd-review-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--kd-font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.kd-review-card.is-correct .kd-review-head {
+  color: #065f46;
+}
+
+.kd-review-card.is-wrong .kd-review-head {
+  color: #991b1b;
+}
+
+.kd-review-q {
+  margin: 0;
+  font-family: var(--kd-font-display);
+  font-size: var(--kd-text-sm);
+  font-weight: 700;
+  color: var(--kd-on-surface);
+}
+
+.kd-review-ans {
+  margin: 0;
+  font-size: var(--kd-text-xs);
+  color: var(--kd-on-surface);
+}
+
+.kd-review-ans.is-right {
+  color: #065f46;
+}
+
+.kd-review-exp {
+  margin: 0;
+  font-size: var(--kd-text-xs);
+  color: var(--kd-on-surface-muted);
+}
