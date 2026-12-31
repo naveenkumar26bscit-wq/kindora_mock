@@ -1,5 +1,5 @@
 import { Award, BookOpenCheck, CheckCircle2, Flame, Target } from 'lucide-react'
-import { InfoPanel } from '../components'
+import { InfoPanel, StreakMilestones } from '../components'
 import { POLITE_LESSONS } from '../data'
 import { loadProgress } from '../services'
 import type { KindnessEntry } from '../types'
@@ -72,6 +72,8 @@ export function ProgressPage({ streakCount, entries }: ProgressPageProps) {
           <span className="kd-stat-label">Fill-Blank Best</span>
         </div>
       </section>
+
+      <StreakMilestones streakCount={streakCount} />
 
       <InfoPanel
         title="Recent Quiz Attempts"
